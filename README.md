@@ -2,6 +2,15 @@
 
 Статичні сторінки сайту (лаби 2–5), браузерна міні-гра (бонус лаби 5) та PHP-анкета з базою даних і адмін-панеллю (лаба 6).
 
+## Онлайн-адреси
+
+- Сайт на хостингу InfinityFree (PHP + MySQL): <https://kayo-lab6.infinityfreeapp.com/>
+- Анкета: <https://kayo-lab6.infinityfreeapp.com/survey.php>
+- Адмін-панель: <https://kayo-lab6.infinityfreeapp.com/admin.php>
+- Міні-гра: <https://kayo-lab6.infinityfreeapp.com/game.html> (дубль на GitHub Pages: <https://telartik.github.io/lab6/game.html>)
+- Статичні сторінки на GitHub Pages: <https://telartik.github.io/lab6/>
+- Репозиторій: <https://github.com/telartik/lab6>
+
 ## Що є в проєкті
 
 - `index.html`, `about.html`, `specs.html`, `advantages.html`, `animation.html` — статичні сторінки сайту
