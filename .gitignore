@@ -1,0 +1,17 @@
+# Локальні налаштування підключення до БД (містять пароль)
+includes/config.local.php
+
+# Файли бази даних SQLite створюються автоматично під час роботи сайту
+database/*.sqlite
+database/*.sqlite-journal
+database/*.sqlite-wal
+database/*.sqlite-shm
+
+# Персональні дані респондентів та звіти не публікуємо в репозиторії
+survey/*.json
+*.docx
+
+# Службові файли
+*.log
+.idea/
+.vscode/

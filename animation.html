@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAYO K2 250 - Анімація</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>KAYO K2 250</h1>
+    <p>Ендуро-мотоцикл для міста та бездоріжжя</p>
+</header>
+
+<nav>
+    <a href="index.html">Головна</a>
+    <a href="about.html">Про мотоцикл</a>
+    <a href="specs.html">Характеристики</a>
+    <a href="advantages.html">Переваги</a>
+    <a href="animation.html">Анімація</a>
+    <a href="game.html">Гра</a>
+    <a href="survey.php">Анкета</a>
+</nav>
+
+<div class="container">
+
+    <aside>
+        <h3>Анімація</h3>
+        <p>Інтерактивні елементи на JavaScript, якими керують кнопки.</p>
+        <p id="status">Анімації зупинено</p>
+    </aside>
+
+    <main>
+        <h2>Анімовані елементи</h2>
+
+        <!-- 1. Мотоцикл їде по дорозі -->
+        <div class="anim-block">
+            <h3>1. Мотоцикл на трасі</h3>
+            <div id="road">
+                <img id="bike" src="1.jpg" alt="KAYO K2 250 їде по дорозі">
+            </div>
+            <div class="controls">
+                <button id="bikeStart">Старт</button>
+                <button id="bikeStop">Стоп</button>
+                <button id="bikeFaster">Швидше</button>
+                <button id="bikeSlower">Повільніше</button>
+                <button id="bikeReverse">Розвернути</button>
+                <button id="bikeReset">Скинути</button>
+            </div>
+        </div>
+
+        <!-- 2. Обертове колесо -->
+        <div class="anim-block">
+            <h3>2. Обертання колеса</h3>
+            <div class="wheel-area">
+                <div id="wheel"></div>
+            </div>
+            <div class="controls">
+                <button id="wheelStart">Крутити</button>
+                <button id="wheelStop">Зупинити</button>
+                <button id="wheelFaster">Швидше</button>
+                <button id="wheelSlower">Повільніше</button>
+            </div>
+        </div>
+
+        <!-- 3. Шкала обертів двигуна -->
+        <div class="anim-block">
+            <h3>3. Оберти двигуна</h3>
+            <div class="rpm-track"><div id="rpmBar"></div></div>
+            <p id="rpmText">0 об/хв</p>
+            <div class="controls">
+                <button id="throttleOn">Газ</button>
+                <button id="throttleOff">Скинути газ</button>
+            </div>
+        </div>
+
+        <!-- 4. Керування вмістом і стилями елемента -->
+        <div class="anim-block">
+            <h3>4. Керування елементом сторінки</h3>
+            <div id="demo">
+                KAYO K2 250 — ендуро-мотоцикл з 4-тактним двигуном об'ємом 250 см³.
+            </div>
+            <div class="controls">
+                <button id="textBigger">Збільшити шрифт</button>
+                <button id="textSmaller">Зменшити шрифт</button>
+                <button id="textColor">Змінити колір фону</button>
+                <button id="textToggle">Сховати / показати</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="allStart">Запустити все</button>
+            <button id="allStop">Зупинити все</button>
+        </div>
+    </main>
+
+</div>
+
+<footer>
+    <p>Лабораторна робота №6</p>
+</footer>
+
+<script>
+    // ---------- Елементи сторінки ----------
+    var road = document.getElementById("road");
+    var bike = document.getElementById("bike");
+    var wheel = document.getElementById("wheel");
+    var rpmBar = document.getElementById("rpmBar");
+    var rpmText = document.getElementById("rpmText");
+    var demo = document.getElementById("demo");
+    var statusEl = document.getElementById("status");
+
+    // ---------- Стан анімацій ----------
+    var bikeRunning = false;   // чи їде мотоцикл
+    var bikeX = 0;             // позиція мотоцикла (px)
+    var bikeDir = 1;           // напрямок: 1 — вправо, -1 — вліво
+    var bikeSpeed = 3;         // швидкість (px за кадр)
+    var dashOffset = 0;        // зсув розмітки дороги
+
+    var wheelRunning = false;
+    var wheelAngle = 0;        // кут повороту колеса (градуси)
+    var wheelSpeed = 6;        // градусів за кадр
+
+    var rpm = 0;               // поточні оберти (0..100 %)
+    var rpmTarget = 0;         // до якого значення прагне шкала
+
+    // ---------- Допоміжна функція ----------
+    function updateStatus() {
+        var parts = [];
+        if (bikeRunning) parts.push("мотоцикл їде");
+        if (wheelRunning) parts.push("колесо крутиться");
+        if (rpmTarget > 0) parts.push("газ відкрито");
+        statusEl.innerHTML = parts.length ? "Працює: " + parts.join(", ") : "Анімації зупинено";
+    }
+
+    // ---------- Головний цикл анімації ----------
+    function animate() {
+        // 1. Мотоцикл
+        if (bikeRunning) {
+            var maxX = road.clientWidth - bike.clientWidth;
+            bikeX += bikeSpeed * bikeDir;
+            if (bikeX >= maxX) { bikeX = maxX; bikeDir = -1; }
+            if (bikeX <= 0) { bikeX = 0; bikeDir = 1; }
+            bike.style.left = bikeX + "px";
+            bike.style.transform = bikeDir === 1 ? "scaleX(1)" : "scaleX(-1)";
+            dashOffset -= bikeSpeed * bikeDir * 2;
+            road.style.setProperty("--dash-offset", dashOffset + "px");
+        }
+
+        // 2. Колесо
+        if (wheelRunning) {
+            wheelAngle = (wheelAngle + wheelSpeed) % 360;
+            wheel.style.transform = "rotate(" + wheelAngle + "deg)";
+        }
+
+        // 3. Шкала обертів (плавно наближається до цільового значення)
+        rpm += (rpmTarget - rpm) * 0.05;
+        if (Math.abs(rpmTarget - rpm) < 0.1) rpm = rpmTarget;
+        rpmBar.style.width = rpm + "%";
+        rpmBar.style.backgroundColor = rpm > 80 ? "#d62828" : (rpm > 50 ? "#ff6a00" : "#2e9e44");
+        rpmText.innerHTML = Math.round(rpm * 100) + " об/хв";
+
+        requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // ---------- Кнопки: мотоцикл ----------
+    document.getElementById("bikeStart").onclick = function () { bikeRunning = true; updateStatus(); };
+    document.getElementById("bikeStop").onclick = function () { bikeRunning = false; updateStatus(); };
+    document.getElementById("bikeFaster").onclick = function () { bikeSpeed = Math.min(bikeSpeed + 1, 12); };
+    document.getElementById("bikeSlower").onclick = function () { bikeSpeed = Math.max(bikeSpeed - 1, 1); };
+    document.getElementById("bikeReverse").onclick = function () { bikeDir = -bikeDir; };
+    document.getElementById("bikeReset").onclick = function () {
+        bikeRunning = false;
+        bikeX = 0;
+        bikeDir = 1;
+        bikeSpeed = 3;
+        bike.style.left = "0px";
+        bike.style.transform = "scaleX(1)";
+        updateStatus();
+    };
+
+    // ---------- Кнопки: колесо ----------
+    document.getElementById("wheelStart").onclick = function () { wheelRunning = true; updateStatus(); };
+    document.getElementById("wheelStop").onclick = function () { wheelRunning = false; updateStatus(); };
+    document.getElementById("wheelFaster").onclick = function () { wheelSpeed = Math.min(wheelSpeed + 2, 40); };
+    document.getElementById("wheelSlower").onclick = function () { wheelSpeed = Math.max(wheelSpeed - 2, 2); };
+
+    // ---------- Кнопки: оберти ----------
+    document.getElementById("throttleOn").onclick = function () { rpmTarget = 100; updateStatus(); };
+    document.getElementById("throttleOff").onclick = function () { rpmTarget = 0; updateStatus(); };
+
+    // ---------- Кнопки: керування елементом ----------
+    var fontSize = 16;
+    var colors = ["#fff4ea", "#e6f4ea", "#e8f0fe", "#fde8e8"];
+    var colorIndex = 0;
+
+    document.getElementById("textBigger").onclick = function () {
+        fontSize = Math.min(fontSize + 4, 48);
+        demo.style.fontSize = fontSize + "px";
+    };
+    document.getElementById("textSmaller").onclick = function () {
+        fontSize = Math.max(fontSize - 4, 8);
+        demo.style.fontSize = fontSize + "px";
+    };
+    document.getElementById("textColor").onclick = function () {
+        colorIndex = (colorIndex + 1) % colors.length;
+        demo.style.backgroundColor = colors[colorIndex];
+    };
+    document.getElementById("textToggle").onclick = function () {
+        demo.style.display = (demo.style.display === "none") ? "block" : "none";
+    };
+
+    // ---------- Кнопки: усе разом ----------
+    document.getElementById("allStart").onclick = function () {
+        bikeRunning = true;
+        wheelRunning = true;
+        rpmTarget = 100;
+        updateStatus();
+    };
+    document.getElementById("allStop").onclick = function () {
+        bikeRunning = false;
+        wheelRunning = false;
+        rpmTarget = 0;
+        updateStatus();
+    };
+</script>
+
+</body>
+</html>

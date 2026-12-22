@@ -1,0 +1,9 @@
+# Заборона прямого доступу з браузера до папки database
+# (тут зберігається файл бази даних SQLite).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

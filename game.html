@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAYO K2 250 - Міні-гра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>KAYO K2 250</h1>
+    <p>Ендуро-мотоцикл для міста та бездоріжжя</p>
+</header>
+
+<nav>
+    <a href="index.html">Головна</a>
+    <a href="about.html">Про мотоцикл</a>
+    <a href="specs.html">Характеристики</a>
+    <a href="advantages.html">Переваги</a>
+    <a href="animation.html">Анімація</a>
+    <a href="game.html">Гра</a>
+    <a href="survey.php">Анкета</a>
+</nav>
+
+<div class="container">
+
+    <aside>
+        <h3>Міні-гра</h3>
+        <p>Ендуро-заїзд на KAYO K2 250: стрибай через перешкоди та збирай пальне.</p>
+        <p><strong>Керування:</strong></p>
+        <ul class="game-help">
+            <li><kbd>Пробіл</kbd>, <kbd>↑</kbd> або <kbd>W</kbd> — стрибок (утримуйте довше — стрибок вищий)</li>
+            <li><kbd>P</kbd> або <kbd>Esc</kbd> — пауза</li>
+            <li><kbd>R</kbd> — почати заново</li>
+            <li><kbd>M</kbd> — увімкнути / вимкнути звук</li>
+        </ul>
+        <p>На телефоні користуйтеся кнопками під полем гри.</p>
+        <p><strong>Правила:</strong> у тебе 3 спроби. Камені, колоди та пеньки забирають спробу, а кожна каністра пального додає +25 очок. Швидкість траси поступово зростає.</p>
+    </aside>
+
+    <main>
+        <h2>Ендуро-траса KAYO K2 250</h2>
+
+        <div class="game-hud">
+            <span class="hud-item">Очки: <strong id="gameScore">0</strong></span>
+            <span class="hud-item">Дистанція: <strong id="gameDistance">0</strong> м</span>
+            <span class="hud-item">Рекорд: <strong id="gameBest">0</strong></span>
+            <span class="hud-item">Спроби: <strong id="gameLives" class="game-lives">♥♥♥</strong></span>
+        </div>
+
+        <div class="game-wrap">
+            <canvas id="gameCanvas" width="960" height="420" tabindex="0"
+                    aria-label="Міні-гра: ендуро-мотоцикл KAYO K2 250 долає перешкоди"></canvas>
+        </div>
+
+        <div class="game-controls">
+            <button type="button" id="gamePrimary" class="btn">Старт</button>
+            <button type="button" id="gameJump" class="btn btn-accent">Стрибок</button>
+            <button type="button" id="gameSound" class="btn btn-secondary" aria-pressed="false">Звук: увімк.</button>
+        </div>
+
+        <p class="game-note" id="gameStatusText" aria-live="polite">Натисніть «Старт», щоб почати заїзд.</p>
+
+        <noscript>
+            <p class="form-errors">Для гри потрібно увімкнути JavaScript.</p>
+        </noscript>
+    </main>
+
+</div>
+
+<footer>
+    <p>Лабораторна робота №6</p>
+</footer>
+
+<script src="game.js"></script>
+
+</body>
+</html>

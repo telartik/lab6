@@ -1,0 +1,488 @@
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    color: #222222;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #222222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+}
+
+header p {
+    margin: 0;
+}
+
+/* Навігація — вирівнювання посилань горизонтально по центру */
+/* Навігація — завжди горизонтальна */
+nav {
+    background-color: #333333;
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px; /* Расстояние между кнопками */
+}
+
+/* Стилі для кнопок меню */
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Ефект світіння кнопок при наведенні */
+nav a:hover {
+    background-color: #555555; 
+    text-decoration: none;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.8), inset 0 0 5px rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    box-sizing: border-box;
+    flex: 1;
+}
+
+aside {
+    width: 25%;
+    height: fit-content;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+main {
+    width: 75%;
+    background-color: white;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+main h2 {
+    margin-top: 0;
+}
+
+main img {
+    max-width: 100%;
+    max-height: 400px;
+    display: block;
+    margin: 20px auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
+}
+
+th {
+    background-color: #222222;
+    color: white;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+footer {
+    background-color: #222222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Адаптивність */
+@media (max-width: 700px) {
+    .container {
+        flex-direction: column;
+    }
+
+    aside, main {
+        width: 100%;
+    }
+}
+
+/* ===== Лабораторна №5: анімація та кнопки керування ===== */
+.anim-block {
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.anim-block h3 {
+    margin-top: 0;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.controls button {
+    background-color: #222222;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.controls button:hover {
+    background-color: #ff6a00;
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.7);
+}
+
+/* Дорога з мотоциклом */
+#road {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    background-image: linear-gradient(to right, #ffffff, #fff4ea);
+}
+
+/* Асфальт */
+#road::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    background-color: #444444;
+}
+
+/* Рухома розмітка дороги */
+#road::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9px;
+    height: 4px;
+    background-image: repeating-linear-gradient(to right, #ffffff 0 30px, transparent 30px 60px);
+    background-position: var(--dash-offset, 0px) 0;
+}
+
+#bike {
+    position: absolute;
+    left: 0;
+    bottom: 12px;
+    width: 200px;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    mix-blend-mode: multiply;
+    z-index: 1;
+}
+
+/* Колесо */
+.wheel-area {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+#wheel {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 12px solid #222222;
+    box-sizing: border-box;
+    background: repeating-conic-gradient(#888888 0deg 4deg, #ffffff 4deg 30deg);
+}
+
+#wheel::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    background-color: #ff6a00;
+    border: 3px solid #222222;
+    box-sizing: border-box;
+}
+
+/* Шкала обертів */
+.rpm-track {
+    width: 100%;
+    height: 28px;
+    background-color: #dddddd;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#rpmBar {
+    width: 0%;
+    height: 100%;
+    background-color: #2e9e44;
+    border-radius: 14px;
+}
+
+#rpmText {
+    margin: 8px 0 0 0;
+    font-weight: bold;
+}
+
+/* Керування елементом */
+#demo {
+    padding: 15px;
+    border-radius: 4px;
+    background-color: #fff4ea;
+    transition: background-color 0.4s ease;
+}
+
+#status {
+    font-weight: bold;
+    min-height: 1.4em;
+}
+
+/* ===== Лабораторна №6: анкета та адмін-панель ===== */
+.survey-form .field {
+    margin-bottom: 20px;
+    border: none;
+    padding: 0;
+}
+
+.survey-form label,
+.survey-form legend {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.survey-form label.choice {
+    font-weight: normal;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+.survey-form input[type="text"],
+.survey-form input[type="email"],
+.survey-form input[type="password"],
+.survey-form select,
+.survey-form textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.survey-form input:focus,
+.survey-form select:focus,
+.survey-form textarea:focus {
+    outline: none;
+    border-color: #ff6a00;
+    box-shadow: 0 0 6px rgba(255, 106, 0, 0.5);
+}
+
+.btn {
+    display: inline-block;
+    background-color: #222222;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #ff6a00;
+    box-shadow: 0 0 10px rgba(255, 106, 0, 0.7);
+}
+
+.btn-secondary {
+    background-color: #666666;
+}
+
+.btn-danger {
+    background-color: #b42318;
+}
+
+.btn-danger:hover {
+    background-color: #d92d20;
+    box-shadow: 0 0 10px rgba(217, 45, 32, 0.7);
+}
+
+.form-errors {
+    background-color: #fde8e8;
+    border-left: 5px solid #d92d20;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+}
+
+.form-errors ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+}
+
+.form-success {
+    background-color: #e6f4ea;
+    border-left: 5px solid #2e9e44;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+}
+
+.form-success p {
+    margin: 6px 0;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table td {
+    vertical-align: top;
+}
+
+.admin-table .answer {
+    margin-bottom: 8px;
+}
+
+/* ===== Міні-гра «Ендуро-траса» ===== */
+.game-hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.hud-item {
+    background-color: #f3f3f3;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 15px;
+}
+
+.game-lives {
+    color: #e0452b;
+    letter-spacing: 1px;
+}
+
+.game-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #222222;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 420;
+    background-color: #cfe3f2;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#gameCanvas:focus-visible {
+    outline: 3px solid #ff6a00;
+    outline-offset: -3px;
+}
+
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-accent {
+    background-color: #ff6a00;
+}
+
+.btn-accent:hover {
+    background-color: #e25c00;
+}
+
+.game-note {
+    margin: 12px 0 0 0;
+    color: #555555;
+    font-size: 14px;
+}
+
+.game-help {
+    padding-left: 20px;
+}
+
+.game-help li {
+    margin-bottom: 8px;
+}
+
+kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    background-color: #f3f3f3;
+    border: 1px solid #bbbbbb;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+}
