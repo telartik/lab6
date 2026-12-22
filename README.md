@@ -7,6 +7,7 @@
 - `index.html`, `about.html`, `specs.html`, `advantages.html`, `animation.html` — статичні сторінки сайту
 - `game.html` + `game.js` — браузерна міні-гра «Ендуро-заїзд KAYO K2 250» (працює без PHP, у т. ч. на GitHub Pages)
 - `survey.php` — анкета (метод POST): перевірка даних на сервері, збереження в БД і архівна копія у `survey/*.json` з датою й часом в імені
+- `survey.html` — сторінка-перехід для пункту меню «Анкета»: на хостингу з PHP автоматично перенаправляє на `survey.php`, а на GitHub Pages (де PHP не виконується) показує пояснення замість завантаження PHP-файлу
 - `admin.php` — адмін-панель (вхід за логіном/паролем через `$_SESSION`, перегляд, експорт CSV/JSON, видалення)
 - `includes/config.php` — основні налаштування (БД, адмін, шляхи)
 - `includes/config.local.php` — локальні/хостингові налаштування (не комітиться, див. `config.local.example.php`)

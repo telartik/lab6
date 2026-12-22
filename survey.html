@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAYO K2 250 - Анкета</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>KAYO K2 250</h1>
+    <p>Ендуро-мотоцикл для міста та бездоріжжя</p>
+</header>
+
+<nav>
+    <a href="index.html">Головна</a>
+    <a href="about.html">Про мотоцикл</a>
+    <a href="specs.html">Характеристики</a>
+    <a href="advantages.html">Переваги</a>
+    <a href="animation.html">Анімація</a>
+    <a href="game.html">Гра</a>
+    <a href="survey.html">Анкета</a>
+</nav>
+
+<div class="container">
+
+    <aside>
+        <h3>Анкета</h3>
+        <p>Опитування про ендуро-мотоцикли та KAYO K2 250.</p>
+    </aside>
+
+    <main>
+        <h2>Анкета: ендуро-мотоцикли</h2>
+        <div id="surveyCheck">
+            <p>Перевіряємо доступність анкети…</p>
+        </div>
+        <noscript>
+            <div class="notice">
+                <p>Для автоматичного переходу потрібен JavaScript. Анкета є PHP-сторінкою
+                    <a href="survey.php">survey.php</a> і працює на хостингу з підтримкою PHP.</p>
+            </div>
+        </noscript>
+    </main>
+
+</div>
+
+<footer>
+    <p>Лабораторна робота №6</p>
+</footer>
+
+<script>
+// GitHub Pages не виконує PHP, тому посилання «Анкета» зі статичних сторінок
+// веде на цю сторінку-перевірку. Якщо сайт відкрито на хостингу з PHP,
+// survey.php поверне text/html і користувач одразу перейде до анкети.
+(function () {
+    var box = document.getElementById('surveyCheck');
+
+    function showNotice() {
+        box.innerHTML =
+            '<div class="notice">' +
+                '<p><strong>Анкета працює на хостингу з підтримкою PHP.</strong></p>' +
+                '<p>Ця сторінка відкрита на GitHub Pages, який не виконує PHP-код, ' +
+                'тому анкета тут недоступна. На хостингу з PHP вона відкривається ' +
+                'автоматично за адресою <a href="survey.php">survey.php</a>.</p>' +
+            '</div>';
+    }
+
+    if (typeof fetch !== 'function') {
+        showNotice();
+        return;
+    }
+
+    fetch('survey.php', { method: 'HEAD', cache: 'no-store' })
+        .then(function (response) {
+            return response.headers.get('content-type') || '';
+        })
+        .then(function (contentType) {
+            if (/text\/html/i.test(contentType)) {
+                window.location.replace('survey.php');
+            } else {
+                showNotice();
+            }
+        })
+        .catch(showNotice);
+})();
+</script>
+
+</body>
+</html>
