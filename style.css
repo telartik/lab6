@@ -394,8 +394,45 @@ footer p {
     overflow-x: auto;
 }
 
+.admin-table {
+    table-layout: fixed;
+    font-size: 13px;
+}
+
+.admin-table th,
 .admin-table td {
+    padding: 8px 6px;
     vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.admin-table th:nth-child(1),
+.admin-table td:nth-child(1) {
+    width: 28px;
+}
+
+.admin-table th:nth-child(2),
+.admin-table td:nth-child(2) {
+    width: 90px;
+}
+
+.admin-table th:nth-child(3),
+.admin-table td:nth-child(3) {
+    width: 142px;
+}
+
+.admin-table th:nth-child(5),
+.admin-table td:nth-child(5) {
+    width: 84px;
+}
+
+.admin-table .btn {
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+.admin-table small {
+    font-size: 11px;
 }
 
 .admin-table .answer {
